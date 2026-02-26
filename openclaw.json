@@ -1,0 +1,49 @@
+{
+  "env": {
+    "DASHSCOPE_API_KEY": "sk-f256c03643e9491fb1ebc278dd958c2d",
+    "TAVILY_API_KEY": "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",
+    "TWILIO_ACCOUNT_SID": "填你的Account_SID",
+    "TWILIO_AUTH_TOKEN": "填你的Auth_Token",
+    "TWILIO_FROM": "+你的Twilio号码",
+    "SMS_TO": "+86138xxxxxxxx"
+  },
+  "agent": {
+    "model": "dashscope/qwen-max",
+    "workspace": "/Users/harry/cursor_workspace/openclaw_test"
+  },
+  "models": {
+    "providers": {
+      "dashscope": {
+        "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "apiKey": "${DASHSCOPE_API_KEY}",
+        "api": "openai-completions",
+        "models": [
+          { "id": "qwen-max", "name": "通义千问 Max" },
+          { "id": "qwen-plus", "name": "通义千问 Plus" },
+          { "id": "qwen-turbo", "name": "通义千问 Turbo" }
+        ]
+      }
+    }
+  },
+  "tools": {
+    "web": {
+      "search": {
+        "maxResults": 10,
+        "timeoutSeconds": 30
+      }
+    }
+  },
+  "plugins": {
+    "entries": {
+      "openclaw-tavily": {
+        "enabled": true,
+        "config": {
+          "apiKey": "${TAVILY_API_KEY}"
+        }
+      }
+    }
+  },
+  "cron": {
+    "enabled": true
+  }
+}

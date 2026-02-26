@@ -1,0 +1,49 @@
+brew install msmtp
+
+arch -arm64 brew install msmtp
+
+arch -x86_64 brew install msmtp
+
+
+echo "测试" | msmtp 593953214@qq.com
+
+openclaw agent --local --session-id news --message "上周AI新闻"
+
+openclaw agent --local --session-id news --message "上周AI新闻"
+
+openclaw agent --local --session-id news-test --message "用 tavily_search 搜索今天的 AI 爆炸新闻，筛选 Top 5，用中文写出每条标题+一两句摘要，编号1-5，直接输出在回复里，不要发邮件或短信。"
+
+
+"agent": {
+  "model": "github-copilot/gpt-4o"
+}
+
+docker builder prune -af
+
+
+docker run -d --name openclaw-web -p 18789:18789 \
+  -e DASHSCOPE_API_KEY=你的Key -e TAVILY_API_KEY=你的Key \
+  openclaw/openclaw:latest \
+  node openclaw.mjs gateway --allow-unconfigured --bind lan
+
+
+cd /Users/harry/cursor_workspace/openclaw_test
+docker build -t openclaw-web:local .
+docker run -d -p 18789:18789 -e DASHSCOPE_API_KEY=... -e TAVILY_API_KEY=... openclaw-web:local
+
+
+export DASHSCOPE_API_KEY=sk-f256c03643e9491fb1ebc278dd958c2d
+export TAVILY_API_KEY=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
+docker-compose up -d
+
+
+openclaw config get gateway.auth.token
+
+git clone https://github.com/openclaw/openclaw.git
+cd openclaw
+docker build -t openclaw:local -f Dockerfile .
+
+openclaw config get gateway.auth.token
+
+
+docker run -d -p 18789:18789 -e OPENCLAW_GATEWAY_TOKEN="f4148b86aef01fd37b34a1f7b4aaab1f1ed9bd6aad2e3eba" -e DASHSCOPE_API_KEY=sk-f256c03643e9491fb1ebc278dd958c2d -e TAVILY_API_KEY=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 openclaw:local node dist/index.js gateway --allow-unconfigured --bind lan

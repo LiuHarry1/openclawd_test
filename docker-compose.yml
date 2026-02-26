@@ -1,0 +1,30 @@
+# OpenClaw 仅 Web UI 部署（微服务/单机）
+# 访问: http://<主机>:18789/
+
+services:
+  openclaw:
+    # 官方镜像在 GHCR；Docker Hub 镜像可用 alpine/openclaw:latest
+    image: ghcr.io/openclaw/openclaw:latest
+    container_name: openclaw-web
+    command: ["node", "openclaw.mjs", "gateway", "--allow-unconfigured", "--bind", "lan"]
+    environment:
+      OPENCLAW_HOME: /app/data
+      # API Keys（也可通过挂载的 openclaw.json 配置）
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
+      TAVILY_API_KEY: ${TAVILY_API_KEY:-}
+    ports:
+      - "18789:18789"
+    volumes:
+      # 持久化配置与 workspace（需在主机准备目录结构）
+      - openclaw-data:/app/data
+    restart: unless-stopped
+    # 健康检查（可选）
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:18789/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  openclaw-data:

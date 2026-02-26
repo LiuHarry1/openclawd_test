@@ -1,0 +1,32 @@
+# Himalaya email client configuration for QQ Mail
+# Copy this file to: ~/.config/himalaya/config.toml
+# 
+# IMPORTANT: You need a QQ Mail "授权码" (authorization code), NOT your login password.
+# Steps to get the authorization code:
+#   1. Login to QQ Mail (mail.qq.com)
+#   2. Go to: 设置 → 账户 → POP3/IMAP/SMTP/Exchange/CardDAV/CalDAV服务
+#   3. Enable "IMAP/SMTP服务"
+#   4. Follow the SMS verification steps
+#   5. You will receive a 16-character authorization code
+#   6. Replace "YOUR_QQ_AUTHORIZATION_CODE" below with that code
+
+[accounts.qq]
+email = "593953214@qq.com"
+display-name = "AI News Digest"
+default = true
+
+backend.type = "imap"
+backend.host = "imap.qq.com"
+backend.port = 993
+backend.encryption.type = "tls"
+backend.login = "593953214@qq.com"
+backend.auth.type = "password"
+backend.auth.raw = "cqlokqqbwyukbbfi"
+
+message.send.backend.type = "smtp"
+message.send.backend.host = "smtp.qq.com"
+message.send.backend.port = 465
+message.send.backend.encryption.type = "tls"
+message.send.backend.login = "593953214@qq.com"
+message.send.backend.auth.type = "password"
+message.send.backend.auth.raw = "cqlokqqbwyukbbfi"
